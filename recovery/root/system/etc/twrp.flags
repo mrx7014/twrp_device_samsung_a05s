@@ -4,7 +4,6 @@
 /system_ext_image       emmc		/dev/block/mapper/system_ext			    flags=backup=0;flashimg;display="System_EXT Image"
 
 # partitions
-/dev/block/by-name/userdata	/data	f2fs	noatime,nosuid,nodev,discard,usrquota,grpquota,fsync_mode=nobarrier,reserve_root=32768,resgid=5678,inlinecrypt	latemount,wait,quota,check,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption,reservedsize=128M,checkpoint=fs,
 /dev/block/by-name/metadata	/metadata	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic,sync	wait,formattable,first_stage_mount,check
 /boot			emmc		/dev/block/by-name/boot                  flags=backup=1;flashimg;display="Boot"
 /recovery		emmc		/dev/block/by-name/recovery              flags=backup=1;flashimg;display="Recovery"

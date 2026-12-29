@@ -30,7 +30,6 @@
 /vendor_boot        emmc      /dev/block/bootdevice/by-name/vendor_boot        flags=display=vendor_boot
 /vbmeta_samsung     emmc      /dev/block/bootdevice/by-name/vbmeta_samsung     flags=display=vbmeta_samsung
 /imagefv            emmc      /dev/block/bootdevice/by-name/imagefv            flags=display=imagefv
-/sdcard             sdfat     /dev/block/mmcblk0p1                             flags=display=sdcard
 /init_boot          emmc      /dev/block/bootdevice/by-name/init_boot          flags=display=init_boot
 /vm-bootsys         ext4      /dev/block/bootdevice/by-name/vm-bootsys         flags=display=vm-bootsys
 /qweslicstore       emmc      /dev/block/bootdevice/by-name/qweslicstore       flags=display=qweslicstore
