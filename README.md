@@ -8,3 +8,6 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 ```
+
+## Credits
+Based on TeamWin/android_device_samsung_a05s by SavedByLight and ravindu644.

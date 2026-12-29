@@ -1,7 +1,3 @@
-/system_image           emmc		/dev/block/mapper/system			    flags=backup=0;flashimg;display="System Image"
-/vendor_image           emmc		/dev/block/mapper/vendor			    flags=backup=0;flashimg;display="Vendor Image"
-/product_image          emmc		/dev/block/mapper/product			    flags=backup=0;flashimg;display="Product Image"
-/system_ext_image       emmc		/dev/block/mapper/system_ext			    flags=backup=0;flashimg;display="System_EXT Image"
 # flashable logical partitions
 
 # physical partitions
