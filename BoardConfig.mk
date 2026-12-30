@@ -138,7 +138,7 @@ TW_SKIP_ADDITIONAL_FSTAB := true
 TW_USE_EXTERNAL_STORAGE := true
 TARGET_USES_MKE2FS := true 
 TW_INCLUDE_NTFS_3G := true
-TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
 
 # Verified Boot
 BOARD_AVB_ENABLE := true
