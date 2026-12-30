@@ -64,3 +64,7 @@ on property:vendor.sys.listeners.registered=true
 
 on property:sys.listeners.registered=true
     start keymint-samsung
+
+# debug: bring up adb before decryption
+on boot
+    setprop sys.usb.config adb
