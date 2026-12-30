@@ -51,3 +51,16 @@ on fs
     mount vfat /dev/block/bootdevice/by-name/apnhlos /vendor/firmware_mnt ro
 
     export ANDROID_ROOT /system_root
+# Samsung KeyMint (not covered by twrp-common)
+service keymint-samsung /system/bin/android.hardware.security.keymint-service
+    user root
+    group root drmrpc
+    setenv LD_LIBRARY_PATH /vendor/lib64:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+on property:vendor.sys.listeners.registered=true
+    start keymint-samsung
+
+on property:sys.listeners.registered=true
+    start keymint-samsung
