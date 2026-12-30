@@ -11,3 +11,4 @@ keymaster_ver=4.1
 # USB
 vendor.usb.use_ffs_mtp=1
 vendor.usb.controller=4e00000.dwc3
+persist.sys.usb.config=mtp,adb
