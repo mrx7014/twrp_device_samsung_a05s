@@ -40,6 +40,11 @@ on property:ro.boot.usbcontroller=*
     wait /sys/class/udc/${ro.boot.usbcontroller} 1
 
 on boot 
+
+    # Samsung usb_notify_layer blocks peripheral mode in recovery without framework
+    write /sys/module/usb_notify_layer/parameters/usb_restrict 0
+    write /sys/class/usb_notify/usb_control/usb_sl SUNNY_WORK_MODE
+    write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-4e00000.ssusb}/mode peripheral
     start health-hal-2-1
     
 on fs
@@ -51,11 +56,3 @@ on fs
     mount vfat /dev/block/bootdevice/by-name/apnhlos /vendor/firmware_mnt ro
 
     export ANDROID_ROOT /system_root
-service usbfix /system/bin/sh /system/bin/usbfix.sh
-    user root
-    group root
-    disabled
-    seclabel u:r:recovery:s0
-
-on boot
-    start usbfix
