@@ -1,0 +1,27 @@
+on property:ro.crypto.state=encrypted && property:ro.crypto.type=file
+    install_keyring
+
+on property:vendor.sys.listeners.registered=true
+    start gatekeeper-1-0
+    start keymint-a05s
+
+on property:twrp.all.users.decrypted=true
+    setprop crypto.ready 0
+    stop keymint-a05s
+    stop gatekeeper-1-0
+    stop qseecomd
+
+service gatekeeper-1-0 /system/bin/android.hardware.gatekeeper@1.0-service
+    user root
+    group root drmrpc
+    setenv LD_LIBRARY_PATH /system/lib64/a05s:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service keymint-a05s /system/bin/android.hardware.security.keymint-service
+    user root
+    group root drmrpc
+    setenv LD_LIBRARY_PATH /system/lib64/a05s:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
