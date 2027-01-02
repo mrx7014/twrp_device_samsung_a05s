@@ -71,3 +71,9 @@ on fs
     mount ext4 /dev/block/bootdevice/by-name/efs /mnt/vendor/efs noatime nosuid nodev
     mkdir /efs 0771 radio system
     mount ext4 /dev/block/bootdevice/by-name/sec_efs /efs noatime nosuid nodev
+
+on fs
+    chmod 0664 /dev/dma_heap/qcom,qseecom
+    chown system system /dev/dma_heap/qcom,qseecom
+    chmod 0664 /dev/dma_heap/qcom,qseecom-ta
+    chown system system /dev/dma_heap/qcom,qseecom-ta
